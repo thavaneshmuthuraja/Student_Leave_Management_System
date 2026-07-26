@@ -58,30 +58,27 @@ git clone https://github.com/thavaneshmuthuraja/Student_Leave_Management_System.
 
 ### 2️⃣ Import the Database  
 1. Open **phpMyAdmin**.  
-2. Create a new database, e.g., `student_leave_db`.  
-3. Import the SQL file from the project’s `/database/` folder  
-   *(Example: `student_leave_db.sql`)*
+2. Create a new database, e.g., `leave_system_db`.  
+3. Export the schema from your local DB, or follow the instructions in [`database/README.md`](database/README.md).  
+   *(The schema file must be generated locally — see instructions there.)*
 
 ### 3️⃣ Configure Database Connection  
 
-Edit your `config.php` file and update your MySQL credentials:
+Copy the configuration template and fill in your credentials:
 
-```php
-<?php
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$database   = "student_leave_db";
-
-$conn = mysqli_connect($servername, $username, $password, $database);
-
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
-?>
+```bash
+cp config.example.php config.php
 ```
 
-### 4️⃣ Run the Project  
+Then edit `config.php` with your MySQL, SMTP, Twilio, and Pusher credentials.  
+> ⚠️ Never commit `config.php` — it is gitignored.
+
+### 4️⃣ Install Dependencies  
+```bash
+composer install
+```
+
+### 5️⃣ Run the Project  
 1. Start **XAMPP** or **Laragon**.  
 2. Place the project in the `htdocs` (or `www`) folder.  
 3. Visit in your browser:  
@@ -107,15 +104,35 @@ http://localhost/Student_Leave_Management_System/
 ```
 Student_Leave_Management_System/
 │
-├── assets/    # CSS, JS, and image files
-├── config/    # Database configuration
-├── includes/  # Reusable PHP components
-├── student/   # Student dashboard and forms
-├── admin/     # Admin dashboard
-├── database/  # SQL database file
-├── mailer/    # PHPMailer setup
-└── index.php  # Main entry point
+├── assets/                  # Static assets
+│   ├── css/                 # Stylesheets
+│   ├── js/                  # JavaScript files
+│   └── images/              # Application images
+│
+├── api/                     # AJAX/JSON API endpoints
+├── chat/                    # Real-time chat endpoints (Pusher)
+├── partials/                # Shared PHP view fragments (header, footer)
+├── includes/                # Utility files (helpers, email notifier)
+│
+├── database/                # DB schema export (see database/README.md)
+├── docs/samples/            # Excel import template
+├── uploads/                 # Runtime user uploads (gitignored)
+│   ├── leave_documents/
+│   ├── post_od_documents/
+│   ├── pre_od_documents/
+│   ├── master_proofs/
+│   └── temp/
+│
+├── archive/                 # Historical dev files (not active)
+│
+├── config.php               # ⚠️ Gitignored — copy from config.example.php
+├── config.example.php       # Credential template for new contributors
+├── composer.json            # PHP dependency manifest
+├── index.php                # Application entry point
+└── ...                      # All other PHP page files
 ```
+
+> **New contributors:** Copy `config.example.php` → `config.php` and fill in your credentials. Run `composer install` to install dependencies.
 
 ---
 

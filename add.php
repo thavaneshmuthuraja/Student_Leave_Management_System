@@ -2,8 +2,8 @@
 session_start();
 ob_start();
 
-// Updated vendor path to match your directory structure
-$autoloadPath = __DIR__ . '/vendor1/autoload.php';
+// Load Composer autoloader
+$autoloadPath = __DIR__ . '/vendor/autoload.php';
 if (!file_exists($autoloadPath)) {
     if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {
         ob_clean();
@@ -195,7 +195,6 @@ ob_end_flush();
 </head>
 <body>
   <div id="alert-container" class="alert-fixed"></div>
-  <div class="system-status">Vendor Path: vendor1/autoload.php</div>
   
   <div class="container">
     <div class="row justify-content-center">

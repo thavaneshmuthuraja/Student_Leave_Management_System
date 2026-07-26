@@ -1,0 +1,61 @@
+# ===================================
+# Student Leave Management System
+# .gitignore
+# ===================================
+
+# --- Environment & Credentials ---
+# NEVER commit real credentials. Use config.example.php as the template.
+config.php
+.env
+*.env
+
+# --- Composer Dependencies ---
+# Run `composer install` to regenerate these locally.
+/vendor/
+/vendor1/
+
+# --- User Uploads (Runtime Data) ---
+# These are private user documents. Keep the folder structure only.
+/uploads/leave_documents/*
+/uploads/post_od_documents/*
+/uploads/pre_od_documents/*
+/uploads/master_proofs/*
+/uploads/temp/*
+# Keep the empty directory placeholders in Git
+!uploads/leave_documents/.gitkeep
+!uploads/post_od_documents/.gitkeep
+!uploads/pre_od_documents/.gitkeep
+!uploads/master_proofs/.gitkeep
+!uploads/temp/.gitkeep
+
+# --- Debug & Diagnostic Tools ---
+diagnose.php
+/test_conversion/
+
+# --- IDE & Editor Files ---
+.idea/
+.vscode/
+*.suo
+*.user
+*.iml
+.project
+.settings/
+nbproject/
+
+# --- OS Junk Files ---
+Thumbs.db
+.DS_Store
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# --- PHP Logs & Cache ---
+*.log
+/logs/
+/cache/
+*.cache
+
+# --- Compiled / Build Artifacts ---
+/dist/
+/build/
+/coverage/
